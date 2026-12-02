@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -53,82 +53,106 @@ export default function FullMenuPage() {
   const [placedOrderModal, setPlacedOrderModal] = useState<OrderTrackingInfo | null>(null);
   const [activeTrackingOrder, setActiveTrackingOrder] = useState<OrderTrackingInfo>(INITIAL_ORDERS['CC-8429']);
 
+  // Live Clover Menu State
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(MENU_ITEMS);
+  const [menuSource, setMenuSource] = useState<'clover' | 'curated'>('curated');
+  const [isLoadingMenu, setIsLoadingMenu] = useState(true);
+
+  // Fetch live menu from Clover POS API
+  useEffect(() => {
+    async function loadCloverMenu() {
+      try {
+        const res = await fetch('/api/clover/menu');
+        const data = await res.json();
+        if (data.success && Array.isArray(data.items) && data.items.length > 0) {
+          setMenuItems(data.items);
+          setMenuSource(data.source === 'clover_sandbox' ? 'clover' : 'curated');
+        }
+      } catch (err) {
+        console.warn('Failed to load menu from Clover API, using curated fallback:', err);
+      } finally {
+        setIsLoadingMenu(false);
+      }
+    }
+    loadCloverMenu();
+  }, []);
+
   const visualCategories = [
     {
       id: 'all',
       label: 'All Curations',
       shortLabel: 'All',
       image: '/images/hero-crab.jpg',
-      count: MENU_ITEMS.length
+      count: menuItems.length
     },
     {
       id: 'crab-lobster',
       label: 'Crab & Lobster',
       shortLabel: 'Crabs',
       image: '/images/black-pepper-crab.jpg',
-      count: MENU_ITEMS.filter((i) => i.category === 'crab-lobster').length
+      count: menuItems.filter((i) => i.category === 'crab-lobster').length
     },
     {
       id: 'boil',
       label: 'Seafood Boil',
       shortLabel: 'Boils',
       image: '/images/seafood-boil.jpg',
-      count: MENU_ITEMS.filter((i) => i.category === 'boil').length
+      count: menuItems.filter((i) => i.category === 'boil').length
     },
     {
       id: 'kottu',
       label: 'Crab Ceylon Kottu',
       shortLabel: 'Kottu',
       image: '/images/ceylon-kottu.jpg',
-      count: MENU_ITEMS.filter((i) => i.category === 'kottu').length
+      count: menuItems.filter((i) => i.category === 'kottu').length
     },
     {
       id: 'fried-rice',
       label: 'Ceylon Fried Rice',
       shortLabel: 'Rice',
       image: '/images/ceylon-fried-rice.jpg',
-      count: MENU_ITEMS.filter((i) => i.category === 'fried-rice').length
+      count: menuItems.filter((i) => i.category === 'fried-rice').length
     },
     {
       id: 'pasta',
       label: 'Pasta & Noodles',
       shortLabel: 'Pasta',
       image: '/images/ceylon-pasta.jpg',
-      count: MENU_ITEMS.filter((i) => i.category === 'pasta').length
+      count: menuItems.filter((i) => i.category === 'pasta').length
     },
     {
       id: 'dinners',
       label: 'Signature Dinners',
       shortLabel: 'Feasts',
       image: '/images/ocean-platter.jpg',
-      count: MENU_ITEMS.filter((i) => i.category === 'dinners').length
+      count: menuItems.filter((i) => i.category === 'dinners').length
     },
     {
       id: 'pittu',
       label: 'Pittu Combos',
       shortLabel: 'Pittu',
       image: '/images/pittu-combo.jpg',
-      count: MENU_ITEMS.filter((i) => i.category === 'pittu').length
+      count: menuItems.filter((i) => i.category === 'pittu').length
     },
     {
       id: 'appetizers',
       label: 'Appetizers & Soups',
       shortLabel: 'Soups',
       image: '/images/jaffna-crab-curry.jpg',
-      count: MENU_ITEMS.filter((i) => i.category === 'appetizers').length
+      count: menuItems.filter((i) => i.category === 'appetizers').length
     },
     {
       id: 'dessert',
       label: 'Ceylon Desserts',
       shortLabel: 'Dessert',
       image: '/images/hero-crab.jpg',
-      count: MENU_ITEMS.filter((i) => i.category === 'dessert').length
+      count: menuItems.filter((i) => i.category === 'dessert').length
     }
   ];
 
   const categories = visualCategories;
 
-  const filteredItems = MENU_ITEMS.filter((item) => {
+  const filteredItems = menuItems.filter((item) => {
     const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
     const matchesSearch =
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -190,11 +214,37 @@ export default function FullMenuPage() {
         {/* Page Editorial Header */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-12">
           <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-[#dc2626]" />
-              <span className="text-[11px] font-manrope uppercase tracking-[0.25em] font-bold text-[#dc2626]">
-                Complete Ceylon Seafood Curation
-              </span>
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200">
+                <Sparkles className="w-3.5 h-3.5 text-[#dc2626]" />
+                <span className="text-[11px] font-manrope uppercase tracking-[0.25em] font-bold text-[#dc2626]">
+                  Complete Ceylon Seafood Curation
+                </span>
+              </div>
+
+              {/* Clover Status Pill */}
+              <a
+                href="/api/clover/status"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-manrope font-semibold tracking-wide border transition-colors ${
+                  menuSource === 'clover'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                    : 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100'
+                }`}
+                title="Click to inspect live Clover status"
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    menuSource === 'clover' ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'
+                  }`}
+                />
+                <span>
+                  {menuSource === 'clover'
+                    ? 'Live Clover POS Menu'
+                    : 'Curated Catch Menu (Click to verify Clover)'}
+                </span>
+              </a>
             </div>
 
             <h1 className="font-didone text-4xl sm:text-6xl md:text-7xl font-black text-[#111827] tracking-tight mb-3">
@@ -223,7 +273,7 @@ export default function FullMenuPage() {
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             filteredCount={filteredItems.length}
-            totalCount={MENU_ITEMS.length}
+            totalCount={menuItems.length}
             onReset={() => {
               setActiveCategory('all');
               setSearchQuery('');

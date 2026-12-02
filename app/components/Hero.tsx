@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Plus, Check, ShoppingBag, Calendar } from 'lucide-react';
 import { MENU_ITEMS, MenuItem } from '../data/restaurantData';
+import SectionHeritageBackdrop from './SectionHeritageBackdrop';
 
 interface HeroProps {
   onSelectItem?: (item: MenuItem) => void;
@@ -76,18 +77,18 @@ export default function Hero({ onSelectItem, onQuickAdd, onOrderClick, onReserve
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Exact lateral offset and vertical drop matching the Canva gray layout (dx = 21.5%, dy = 32.7%)
+  // Lateral offset and vertical drop matching the reference arc layout
   const sidePlateDx =
     viewportWidth < 640
-      ? Math.round(viewportWidth * 0.32)
+      ? Math.round(viewportWidth * 0.31)
       : viewportWidth < 1024
-      ? Math.round(viewportWidth * 0.25)
-      : Math.min(420, Math.round(viewportWidth * 0.218));
+        ? Math.round(viewportWidth * 0.25)
+        : Math.min(350, Math.round(viewportWidth * 0.22));
 
   const sidePlateDy =
-    viewportWidth < 640 ? 150 : viewportWidth < 1024 ? 200 : 255;
+    viewportWidth < 640 ? 130 : viewportWidth < 1024 ? 165 : 185;
 
-  const sidePlateScale = 0.73;
+  const sidePlateScale = 0.72;
 
   // Active dish currently in the center showcase
   const activeDish = signatureDishes[activeIndex];
@@ -144,7 +145,7 @@ export default function Hero({ onSelectItem, onQuickAdd, onOrderClick, onReserve
       id="menu"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative min-h-[92vh] lg:min-h-screen w-full overflow-hidden bg-gradient-to-br from-[#1a0404] via-[#3a0808] to-[#140202] text-white flex flex-col items-center justify-start pt-20 sm:pt-24 lg:pt-24 pb-8 select-none"
+      className="relative min-h-[88vh] lg:min-h-[92vh] w-full overflow-hidden bg-gradient-to-br from-[#1b0404] via-[#340808] to-[#130202] text-white flex flex-col items-center justify-start pt-20 sm:pt-24 lg:pt-24 pb-14 sm:pb-16 select-none"
     >
       {/* ================= HERO BACKDROP WITH RICH TEMPTING RED GRADIENT & TEXTURE ================= */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -153,68 +154,43 @@ export default function Hero({ onSelectItem, onQuickAdd, onOrderClick, onReserve
 
         {/* Ambient sizzling flame aura */}
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] sm:w-[900px] h-[500px] bg-red-600/20 rounded-full blur-[140px]" />
-        <div className="absolute -bottom-10 right-10 w-[400px] sm:w-[500px] h-[350px] sm:h-[450px] bg-amber-600/20 rounded-full blur-[120px]" />
+        <div className="absolute -bottom-10 right-10 w-[400px] sm:w-[500px] h-[350px] sm:h-[450px] bg-amber-600/25 rounded-full blur-[120px]" />
 
-        {/* ================= CEYLON HERITAGE LINE-ART ARTWORK BLENDED WITH BG GRADIENT ================= */}
-        <div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"
-          style={{
-            maskImage: 'radial-gradient(ellipse 85% 72% at 50% 50%, black 35%, rgba(0,0,0,0.5) 68%, transparent 96%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 85% 72% at 50% 50%, black 35%, rgba(0,0,0,0.5) 68%, transparent 96%)',
-          }}
-        >
-          <div className="relative w-[1100px] sm:w-[1350px] md:w-[1550px] lg:w-[1750px] xl:w-[1920px] h-[600px] sm:h-[720px] md:h-[820px] lg:h-[920px] max-w-none opacity-[0.22] mix-blend-screen select-none">
-            <Image
-              src="/images/artwork/ceylon-heritage-map-gold.png"
-              alt="Ceylon Heritage Cultural Map Artwork"
-              fill
-              priority
-              className="object-contain object-center filter drop-shadow-[0_0_20px_rgba(245,158,11,0.35)] contrast-[1.12]"
-            />
-          </div>
-        </div>
+        {/* Continuous monoline Sri Lanka art (Northern landmarks) blended behind Hero content */}
+        <SectionHeritageBackdrop section="hero" variant="dark" opacityClass="opacity-[0.34]" />
 
         {/* Subtle radial depth overlay */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(10,2,2,0.55)_100%)]" />
 
         {/* Tactile Organic Grain Texture */}
         <div
-          className="absolute inset-0 opacity-[0.16] mix-blend-overlay pointer-events-none"
+          className="absolute inset-0 opacity-[0.14] mix-blend-overlay pointer-events-none"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
             backgroundRepeat: 'repeat',
             backgroundSize: '160px 160px'
           }}
         />
-
-        {/* Fine Woven Linen Texture */}
-        <div className="absolute inset-0 opacity-[0.05] bg-[linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
-        {/* Subtle Stippled Micro-Dots Texture */}
-        <div className="absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,rgba(255,255,255,0.3)_1px,transparent_1px)] [background-size:18px_18px] pointer-events-none" />
       </div>
-
-      {/* Subtle bottom edge transition */}
-      <div className="absolute bottom-0 left-0 right-0 h-10 sm:h-14 bg-gradient-to-t from-white/20 to-transparent pointer-events-none z-10" />
 
       {/* ================= TOP HEADLINE, TAGLINE & 2 ACTION BUTTONS ================= */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.1] mb-2 drop-shadow-[0_4px_30px_rgba(0,0,0,0.7)]">
+        <h1 className="font-serif text-3xl sm:text-5xl md:text-[54px] font-bold text-white tracking-tight leading-[1.1] mb-2 drop-shadow-[0_4px_30px_rgba(0,0,0,0.7)]">
           What you like to eat today?
         </h1>
-        <p className="font-serif italic text-sm sm:text-lg md:text-xl text-amber-200/90 font-light drop-shadow-sm max-w-xl mx-auto mb-4 sm:mb-5">
+        <p className="font-serif italic text-sm sm:text-lg md:text-xl text-amber-200/90 font-light drop-shadow-sm max-w-xl mx-auto mb-5 sm:mb-6">
           Life is so endlessly delicious. Take a taste, come join us.
         </p>
 
-        {/* 2 Buttons: Place Order & Book Table (Exact Canva spacing: spread laterally to frame upper shoulders of center plate) */}
-        <div className="w-full max-w-xs sm:max-w-md md:max-w-xl lg:max-w-2xl mx-auto flex items-center justify-between px-2 sm:px-6 md:px-10 lg:px-14 mb-0 sm:mb-1 z-20">
+        {/* 2 Buttons: Place Order & Book Table centered side-by-side above the center dish */}
+        <div className="w-full mx-auto flex items-center justify-center gap-4 sm:gap-6 mb-2 sm:mb-3 z-20">
           {/* Button 1: Place Order */}
           <button
             onClick={onOrderClick}
             id="hero-place-order-btn"
-            className="px-6 sm:px-7 py-2.5 sm:py-3 bg-gradient-to-r from-[#dc2626] to-[#ef4444] hover:from-[#b91c1c] hover:to-[#dc2626] text-white font-manrope font-extrabold text-xs uppercase tracking-[0.16em] rounded-full shadow-[0_8px_24px_rgba(220,38,38,0.5)] hover:shadow-[0_12px_32px_rgba(220,38,38,0.7)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 cursor-pointer border border-red-400/40 z-20"
+            className="px-6 sm:px-7 py-2.5 sm:py-3 bg-gradient-to-r from-[#dc2626] to-[#ef4444] hover:from-[#b91c1c] hover:to-[#dc2626] text-white font-manrope font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.16em] rounded-full shadow-[0_8px_24px_rgba(220,38,38,0.5)] hover:shadow-[0_12px_32px_rgba(220,38,38,0.7)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 cursor-pointer border border-red-400/40 z-20"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingBag className="w-3.5 h-3.5" />
             <span>Place Order</span>
           </button>
 
@@ -222,19 +198,19 @@ export default function Hero({ onSelectItem, onQuickAdd, onOrderClick, onReserve
           <button
             onClick={onReserveClick}
             id="hero-book-table-btn"
-            className="px-6 sm:px-7 py-2.5 sm:py-3 bg-white/10 hover:bg-white/20 text-white hover:text-amber-200 border border-white/30 hover:border-amber-300 font-manrope font-extrabold text-xs uppercase tracking-[0.16em] rounded-full shadow-lg backdrop-blur-md hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 cursor-pointer z-20"
+            className="px-6 sm:px-7 py-2.5 sm:py-3 bg-white/10 hover:bg-white/20 text-white hover:text-amber-200 border border-white/25 hover:border-amber-300 font-manrope font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.16em] rounded-full shadow-lg backdrop-blur-md hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 cursor-pointer z-20"
           >
-            <Calendar className="w-4 h-4 text-amber-300" />
+            <Calendar className="w-3.5 h-3.5 text-amber-300" />
             <span>Book Table</span>
           </button>
         </div>
       </div>
 
       {/* ================= CIRCULAR ORBIT WHEEL: ADOPTING CANVA GRAY ELEMENTS SPACING ================= */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex flex-col items-center justify-center mt-3 sm:mt-4 lg:mt-5">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex flex-col items-center justify-center mt-2 sm:mt-3 lg:mt-4">
 
         {/* Circular Orbit Stage Container */}
-        <div className="relative w-full h-[280px] sm:h-[310px] md:h-[330px] lg:h-[340px] overflow-visible flex items-center justify-center [perspective:1200px]">
+        <div className="relative w-full h-[260px] sm:h-[290px] md:h-[310px] lg:h-[320px] overflow-visible flex items-center justify-center [perspective:1200px]">
 
           {/* ----------------- 5 PLATES POSITIONED EXACTLY AT THE GRAY CIRCLE LOCATIONS ----------------- */}
           {signatureDishes.map((dish, idx) => {
@@ -318,12 +294,17 @@ export default function Hero({ onSelectItem, onQuickAdd, onOrderClick, onReserve
                     ? 'none'
                     : 'transform 900ms cubic-bezier(0.25, 1, 0.5, 1), opacity 650ms ease-in-out'
                 }}
-                className={`flex flex-col items-center justify-center cursor-pointer ${
-                  !isVisible ? 'pointer-events-none' : 'pointer-events-auto'
-                } ${!isCenter && isVisible ? 'hover:!opacity-85' : ''}`}
+                className={`flex flex-col items-center justify-center cursor-pointer ${!isVisible ? 'pointer-events-none' : 'pointer-events-auto'
+                  } ${!isCenter && isVisible ? 'hover:!opacity-85' : ''}`}
               >
                 {/* Ceramic Platter Disk with physical rolling rim & shadow */}
-                <div className="relative w-56 sm:w-68 md:w-80 lg:w-[340px] h-56 sm:h-68 md:h-80 lg:h-[340px] rounded-full p-3 sm:p-3.5 bg-white/95 border-2 border-stone-200/90 shadow-[0_30px_70px_rgba(0,0,0,0.85),0_0_55px_rgba(220,38,38,0.45)] group">
+                <div
+                  className={`relative w-52 sm:w-64 md:w-72 lg:w-[300px] h-52 sm:h-64 md:h-72 lg:h-[300px] rounded-full p-2.5 sm:p-3 transition-colors duration-500 group ${
+                    isCenter
+                      ? 'bg-white/95 border-2 border-stone-200/90 shadow-[0_30px_70px_rgba(0,0,0,0.85),0_0_55px_rgba(220,38,38,0.45)]'
+                      : 'bg-stone-900/90 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.8)]'
+                  }`}
+                >
                   {/* Inner Circular Food Dish */}
                   <div className="relative w-full h-full rounded-full overflow-hidden shadow-inner bg-stone-900">
                     <Image
@@ -346,16 +327,15 @@ export default function Hero({ onSelectItem, onQuickAdd, onOrderClick, onReserve
                     </div>
                   )}
 
-                  {/* Interactive Quick Add Floating Pill Button on Center Dish */}
+                  {/* Interactive Quick Add Floating Pill Button centered on bottom of Center Dish */}
                   {isCenter && onQuickAdd && (
                     <button
                       onClick={handleQuickAddClick}
                       aria-label={`Add ${dish.title} to order`}
-                      className={`absolute -bottom-2 right-4 sm:right-6 z-30 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full font-manrope font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-300 shadow-lg cursor-pointer flex items-center gap-1.5 ${
-                        quickAdded
+                      className={`absolute -bottom-3 left-1/2 -translate-x-1/2 z-30 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full font-manrope font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all duration-300 shadow-lg cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${quickAdded
                           ? 'bg-emerald-600 text-white'
                           : 'bg-[#dc2626] hover:bg-[#b91c1c] text-white hover:scale-105'
-                      }`}
+                        }`}
                     >
                       {quickAdded ? (
                         <>
@@ -380,9 +360,8 @@ export default function Hero({ onSelectItem, onQuickAdd, onOrderClick, onReserve
         {/* ================= ACTIVE CENTER DISH CAPTION ================= */}
         <div className="relative z-30 text-center mt-5 sm:mt-6 mb-2 flex flex-col items-center">
           <div
-            className={`flex flex-col items-center transition-all duration-500 ease-out ${
-              captionVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-2 scale-95'
-            }`}
+            className={`flex flex-col items-center transition-all duration-500 ease-out ${captionVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-2 scale-95'
+              }`}
           >
             <span className="font-serif text-xl sm:text-2xl md:text-[28px] font-bold text-amber-300 group-hover:text-white transition-colors tracking-wide inline-block pb-1.5 border-b border-amber-400/80 drop-shadow-md">
               {activeDish.title}

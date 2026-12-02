@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Mail, Check } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SectionHeritageBackdrop from './SectionHeritageBackdrop';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -85,8 +86,9 @@ export default function NewsletterSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-24 sm:py-32 bg-[#faf9f6] text-[#111827] overflow-hidden select-none border-b border-stone-200/80"
+      className="relative py-24 sm:py-32 bg-[#f4efe6] text-[#111827] overflow-hidden select-none"
     >
+      <SectionHeritageBackdrop section="newsletter" variant="light" opacityClass="opacity-[0.30]" />
 
       {/* ================= FLOATING VEGETABLES & HERBS (Matches Frame 00:06) ================= */}
 
@@ -135,7 +137,7 @@ export default function NewsletterSection() {
 
       {/* Main Centered Content (Exact Frame 00:06 Layout) */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center">
-        
+
         {/* Title: Exact Reference Style */}
         <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#111827] tracking-tight mb-3">
           Fresh recipes &amp; catches sent to your inbox

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Quote, Sparkles, ShieldCheck, Scale, Anchor, HeartHandshake, Award, Flame, ArrowRight } from 'lucide-react';
+import SectionHeritageBackdrop from './SectionHeritageBackdrop';
 
 interface Founder {
   id: string;
@@ -97,14 +98,6 @@ export default function FoundersSection() {
         <div className="absolute top-1/4 left-1/4 w-[500px] sm:w-[700px] h-[500px] sm:h-[700px] bg-red-700/15 rounded-full blur-[140px]" />
         <div className="absolute bottom-1/4 right-1/4 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-amber-600/10 rounded-full blur-[130px]" />
 
-        {/* Ceylon Heritage Line-Art Map watermark */}
-        <div
-          className="absolute inset-0 opacity-[0.08] mix-blend-screen bg-center bg-no-repeat bg-contain"
-          style={{
-            backgroundImage: `url('/images/artwork/ceylon-heritage-map-gold.png')`
-          }}
-        />
-
         {/* Tactile organic canvas grain */}
         <div
           className="absolute inset-0 opacity-[0.14] mix-blend-overlay"
@@ -114,6 +107,9 @@ export default function FoundersSection() {
             backgroundSize: '160px 160px'
           }}
         />
+
+        {/* Warm-gold Sigiriya, Polonnaruwa & Dambulla monoline etching */}
+        <SectionHeritageBackdrop section="founders" variant="dark" opacityClass="opacity-[0.34]" />
 
         {/* Radial depth vignette */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(5,1,1,0.7)_100%)]" />
@@ -140,18 +136,17 @@ export default function FoundersSection() {
         </div>
 
         {/* ================= INTERACTIVE FOUNDER SWITCHER TABS ================= */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 max-w-2xl mx-auto mb-12 sm:mb-16">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 max-w-lg mx-auto mb-12 sm:mb-16">
           {founders.map((founder) => {
             const isActive = founder.id === activeFounderId;
             return (
               <button
                 key={founder.id}
                 onClick={() => setActiveFounderId(founder.id)}
-                className={`px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-manrope text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase transition-all duration-300 cursor-pointer flex items-center gap-2.5 ${
-                  isActive
+                className={`px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-manrope text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase transition-all duration-300 cursor-pointer flex items-center gap-2.5 ${isActive
                     ? 'bg-gradient-to-r from-[#dc2626] to-[#b91c1c] text-white shadow-[0_8px_24px_rgba(220,38,38,0.45)] scale-105 border border-red-400/40'
                     : 'bg-white/5 hover:bg-white/10 text-stone-300 hover:text-white border border-white/10'
-                }`}
+                  }`}
               >
                 <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-amber-300 animate-pulse' : 'bg-stone-500'}`} />
                 <span>{founder.name}</span>

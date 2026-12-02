@@ -28,7 +28,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#ffffff] text-[#111827] antialiased selection:bg-[#dc2626] selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#f6f1e7] text-[#111827] antialiased selection:bg-[#dc2626] selection:text-white">
         {children}
       </body>
     </html>

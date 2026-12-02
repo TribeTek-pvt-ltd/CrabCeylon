@@ -16,6 +16,7 @@ import NewsletterSection from './components/NewsletterSection';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import ParallaxFoodAtmosphere from './components/ParallaxFoodAtmosphere';
+import SriLankaDistrictsBg from './components/SriLankaDistrictsBg';
 import { MenuItem, OrderTrackingInfo, OrderStatus, INITIAL_ORDERS } from './data/restaurantData';
 import { useCartState } from './data/cartState';
 
@@ -68,7 +69,10 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#111827] selection:bg-[#dc2626] selection:text-white relative">
+    <div className="min-h-screen flex flex-col bg-[#f4efe6] text-[#111827] selection:bg-[#dc2626] selection:text-white relative overflow-x-hidden">
+      {/* Full-page Sri Lanka Map-style District Ink-Sketch Background */}
+      <SriLankaDistrictsBg />
+
       {/* Dynamic Parallax Scroll Atmosphere (Floating Lobster, Spices, Chilies & Herbs from Video) */}
       {/* <ParallaxFoodAtmosphere /> */}
 
@@ -82,7 +86,7 @@ export default function Home() {
         onOpenOrderSearch={() => setIsOrderSearchOpen(true)}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         {/* Clean Luxury Hero Section with 3 Signature Food Plates */}
         <Hero
           onSelectItem={(item) => setCustomizingItem(item)}

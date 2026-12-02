@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { ChevronDown, Phone, Sparkles } from 'lucide-react';
+import SectionHeritageBackdrop from './SectionHeritageBackdrop';
 
 interface FAQItem {
   question: string;
@@ -50,9 +51,10 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="py-24 relative bg-[#ffffff] text-[#111827] border-t border-stone-200 overflow-hidden">
+    <section id="faq" className="py-24 relative bg-[#f4efe6] text-[#111827] border-t border-stone-200/70 overflow-hidden">
+      <SectionHeritageBackdrop section="faq" variant="light" opacityClass="opacity-[0.30]" />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-3 mb-3">
@@ -80,11 +82,10 @@ export default function FAQ() {
             return (
               <div
                 key={index}
-                className={`rounded-xl border transition-all duration-300 overflow-hidden ${
-                  isOpen
+                className={`rounded-xl border transition-all duration-300 overflow-hidden ${isOpen
                     ? 'bg-white border-[#dc2626] shadow-md'
                     : 'bg-white border-stone-200 hover:border-red-300 shadow-xs'
-                }`}
+                  }`}
               >
                 <button
                   type="button"
@@ -102,11 +103,10 @@ export default function FAQ() {
                   </div>
 
                   <div
-                    className={`w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${
-                      isOpen
+                    className={`w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${isOpen
                         ? 'rotate-180 bg-[#dc2626] border-[#dc2626] text-white'
                         : 'bg-stone-50 text-stone-500'
-                    }`}
+                      }`}
                   >
                     <ChevronDown className="w-4 h-4" />
                   </div>

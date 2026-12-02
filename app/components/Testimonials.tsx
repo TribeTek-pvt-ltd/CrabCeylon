@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Quote } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SectionHeritageBackdrop from './SectionHeritageBackdrop';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -151,8 +152,9 @@ export default function Testimonials() {
   return (
     <section
       ref={sectionRef}
-      className="py-24 sm:py-32 relative bg-[#ffffff] text-[#111827] overflow-hidden select-none border-b border-stone-200/80"
+      className="py-24 sm:py-32 relative bg-[#f4efe6] text-[#111827] overflow-hidden select-none"
     >
+      <SectionHeritageBackdrop section="testimonials" variant="light" opacityClass="opacity-[0.30]" />
 
       {/* ================= FLOATING PERIPHERY INGREDIENTS (Matches Frames 00:03 - 00:05) ================= */}
 
@@ -219,7 +221,7 @@ export default function Testimonials() {
               ref={noodleBowlRef}
               className="relative w-72 sm:w-96 md:w-[440px] h-72 sm:h-96 md:h-[440px] rounded-full p-4 sm:p-5 bg-white border border-stone-200/90 shadow-[0_25px_60px_rgba(0,0,0,0.1)] flex items-center justify-center group overflow-hidden will-change-transform"
             >
-              
+
               {/* Bowl Food Image */}
               <div className="relative w-full h-full rounded-full overflow-hidden shadow-inner bg-stone-900">
                 <Image
@@ -259,7 +261,7 @@ export default function Testimonials() {
               <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-[#111827] tracking-tight mb-2">
                 Let&apos;s see what other says
               </h2>
-              
+
               {/* Cursive Subtitle: Exact Reference Copy ("Please serve yourself without any hesitate") */}
               <p className="font-serif italic text-base sm:text-xl text-stone-500 font-light mb-8">
                 Please serve yourself without any hesitate
@@ -271,7 +273,7 @@ export default function Testimonials() {
                 <p className="font-serif italic text-lg sm:text-xl md:text-2xl text-stone-800 leading-relaxed font-light">
                   &ldquo;{activeReview.quote}&rdquo;
                 </p>
-                
+
                 {/* Author Info */}
                 <div className="mt-4">
                   <h4 className="font-serif font-bold text-base sm:text-lg text-[#111827]">
@@ -296,11 +298,10 @@ export default function Testimonials() {
                     key={rev.id}
                     onClick={() => setActiveReviewIdx(idx)}
                     aria-label={`View review from ${rev.author}`}
-                    className={`relative rounded-full transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? 'ring-4 ring-[#dc2626] scale-110 shadow-lg'
-                        : 'opacity-70 hover:opacity-100 hover:scale-105'
-                    }`}
+                    className={`relative rounded-full transition-all duration-300 cursor-pointer ${isActive
+                      ? 'ring-4 ring-[#dc2626] scale-110 shadow-lg'
+                      : 'opacity-70 hover:opacity-100 hover:scale-105'
+                      }`}
                   >
                     <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden relative bg-stone-900 border-2 border-white shadow-md">
                       <Image

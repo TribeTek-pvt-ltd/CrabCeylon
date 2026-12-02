@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { X, ShoppingBag, Trash2, Plus, Minus, Tag, ArrowRight, ShieldCheck, Truck, Check } from 'lucide-react';
+import { X, ShoppingBag, Trash2, Plus, Minus, Tag, ArrowRight, ShieldCheck, Truck, Check, CreditCard, ExternalLink, AlertCircle } from 'lucide-react';
 import { CartItem, OrderTrackingInfo } from '../data/restaurantData';
 
 interface CartDrawerProps {
@@ -31,6 +31,8 @@ export default function CartDrawer({
   const [discountPercent, setDiscountPercent] = useState(0);
   const [promoSuccessMsg, setPromoSuccessMsg] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isCloverLoading, setIsCloverLoading] = useState(false);
+  const [cloverError, setCloverError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
@@ -83,6 +85,39 @@ export default function CartDrawer({
       onOrderPlaced(newOrder);
       onClose();
     }, 700);
+  };
+
+  const handleCloverCheckout = async () => {
+    setIsCloverLoading(true);
+    setCloverError(null);
+
+    try {
+      const res = await fetch('/api/clover/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: customerName || 'Patron Guest',
+          customerPhone: customerPhone || '+1 (416) 555-0182',
+          deliveryType,
+          deliveryAddress: deliveryType === 'dinein' ? tableNumber : address,
+          cartItems,
+          deliveryFee,
+          discountAmount,
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success && data.checkoutUrl) {
+        // Redirect directly to Clover Hosted Sandbox Checkout
+        window.location.href = data.checkoutUrl;
+      } else {
+        setCloverError(data.error || 'Failed to initialize Clover Hosted Checkout session.');
+      }
+    } catch (err: any) {
+      setCloverError(err.message || 'Network error reaching Clover payment service.');
+    } finally {
+      setIsCloverLoading(false);
+    }
   };
 
   return (
@@ -352,17 +387,56 @@ export default function CartDrawer({
                 </div>
               </div>
 
+              {/* Clover Error Notice */}
+              {cloverError && (
+                <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800 space-y-1">
+                  <div className="flex items-center gap-1.5 font-semibold">
+                    <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    <span>Clover Setup Required</span>
+                  </div>
+                  <p className="text-[11px] text-amber-700 leading-tight">
+                    {cloverError}
+                  </p>
+                  <a
+                    href="/api/clover/status"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[10px] text-amber-900 underline font-semibold mt-1"
+                  >
+                    Test Clover Connection (/api/clover/status)
+                    <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                </div>
+              )}
+
+              {/* Primary: Clover Hosted Checkout (Option B) */}
+              <button
+                onClick={handleCloverCheckout}
+                disabled={isCloverLoading || isSubmitting}
+                className="w-full py-3.5 bg-[#166534] hover:bg-[#14532d] text-white font-semibold text-xs uppercase tracking-[0.15em] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md rounded-lg disabled:opacity-50"
+              >
+                {isCloverLoading ? (
+                  <span>Preparing Clover Checkout...</span>
+                ) : (
+                  <>
+                    <CreditCard className="w-4 h-4" />
+                    <span>Pay Online with Clover Sandbox</span>
+                  </>
+                )}
+              </button>
+
+              {/* Secondary: Direct Order Placement (Open / Pay on Delivery) */}
               <button
                 onClick={handleCheckout}
-                disabled={isSubmitting}
-                className="w-full py-4 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md rounded-lg"
+                disabled={isSubmitting || isCloverLoading}
+                className="w-full py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer rounded-lg border border-stone-300 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>Securing Live Lagoon Catch...</span>
                 ) : (
                   <>
-                    <span>Confirm Order & Track Live</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>Or Place Order & Pay at POS / Delivery</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </>
                 )}
               </button>

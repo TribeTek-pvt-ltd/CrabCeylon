@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Compass, Phone, Mail, MapPin, Clock, ShieldCheck, Send } from 'lucide-react';
+import SectionHeritageBackdrop from './SectionHeritageBackdrop';
 
 interface FooterProps {
   onOpenOrderSearch: () => void;
@@ -22,7 +23,8 @@ export default function Footer({ onOpenOrderSearch, onOpenReservation }: FooterP
   };
 
   return (
-    <footer className="bg-[#ffffff] text-stone-700 border-t border-red-500/20 pt-16 pb-12 relative overflow-hidden">
+    <footer className="bg-[#f4efe6] text-stone-700 border-t border-stone-200/90 pt-16 pb-12 relative z-10 overflow-hidden">
+      <SectionHeritageBackdrop section="footer" variant="light" opacityClass="opacity-[0.26]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12 text-left">
           

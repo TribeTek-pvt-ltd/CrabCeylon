@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { X, Sparkles, Music, Wine, Users, UtensilsCrossed, ArrowRight } from 'lucide-react';
+import SectionHeritageBackdrop from './SectionHeritageBackdrop';
 
 export default function HeritageStory() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -27,16 +28,17 @@ export default function HeritageStory() {
   return (
     <section
       id="heritage"
-      className="py-20 sm:py-28 lg:py-32 relative bg-[#ffffff] text-[#111827] overflow-hidden border-t border-stone-100"
+      className="py-20 sm:py-28 lg:py-32 relative bg-[#f4efe6] text-[#111827] overflow-hidden border-t border-stone-200/70"
     >
+      <SectionHeritageBackdrop section="story" variant="light" opacityClass="opacity-[0.30]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-        
+
         {/* Main 2-Column Story Grid: Exactly matching the reference photo */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
-          
+
           {/* ================= LEFT COLUMN: DUAL STAGGERED VERTICAL PHOTOGRAPHS ================= */}
           <div className="lg:col-span-6 flex justify-center lg:justify-start items-start gap-4 sm:gap-6">
-            
+
             {/* Image 1: Intimate Dining Room Interior (Top-aligned) */}
             <div className="relative w-40 sm:w-52 md:w-60 lg:w-[250px] aspect-[9/16] overflow-hidden rounded-xs sm:rounded-sm shadow-[0_12px_32px_rgba(0,0,0,0.14)] bg-stone-100 group">
               <Image
@@ -67,7 +69,7 @@ export default function HeritageStory() {
 
           {/* ================= RIGHT COLUMN: EDITORIAL STORY & CTA BUTTON ================= */}
           <div className="lg:col-span-6 flex flex-col items-start text-left lg:pl-4">
-            
+
             {/* Category / Eyebrow: Exact Teal Styling */}
             <span className="font-montserrat font-medium text-base sm:text-lg text-[#00577f] tracking-normal mb-1">
               Discover
@@ -163,7 +165,7 @@ export default function HeritageStory() {
 
             {/* Feature Highlights Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-              
+
               <div className="p-4 rounded-md bg-stone-50 border border-stone-200/70">
                 <div className="flex items-center gap-2.5 mb-2 text-[#00577f]">
                   <Wine className="w-5 h-5" />
