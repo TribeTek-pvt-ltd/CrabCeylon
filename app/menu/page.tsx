@@ -186,7 +186,7 @@ export default function FullMenuPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#111827] selection:bg-[#dc2626] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f3efea] text-[#111827] selection:bg-[#dc2626] selection:text-white">
       {/* Top Navbar */}
       <Navbar
         cartCount={cartCount}
@@ -304,7 +304,7 @@ export default function FullMenuPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 sm:gap-14 lg:gap-16 justify-items-center pt-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-10 justify-items-stretch items-stretch pt-2">
               {filteredItems.map((item, idx) => (
                 <FoodCard
                   key={item.id}

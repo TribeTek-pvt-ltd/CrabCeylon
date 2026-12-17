@@ -1,48 +1,53 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, Phone, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import { Plus, Minus } from 'lucide-react';
 import SectionHeritageBackdrop from './SectionHeritageBackdrop';
 
 interface FAQItem {
   question: string;
   answer: string;
-  category: string;
 }
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(1);
 
   const faqs: FAQItem[] = [
     {
-      category: 'Sourcing & Freshness',
       question: 'How are the wild Ceylon lagoon mud crabs brought to Toronto?',
-      answer: 'Our crabs are wild-caught by artisanal fishermen in the pristine mangrove estuaries of Negombo and Batticaloa in Sri Lanka. They are flown directly to Toronto Pearson International Airport via temperature-controlled air freight and transferred immediately into our custom 18°C salinity-balanced tanks at our 124 Yorkville Avenue restaurant. They are alive, active, and never frozen.'
+      answer:
+        'Our crabs are wild-caught by artisanal fishermen in the pristine mangrove estuaries of Negombo and Batticaloa in Sri Lanka. They are flown directly to Toronto Pearson International Airport via temperature-controlled air freight and transferred immediately into our custom 18°C salinity-balanced tanks in Yorkville.'
     },
     {
-      category: 'Dining & Sizing',
       question: 'How do I choose the right crab weight and spice level for my party?',
-      answer: 'For two guests, we recommend our Grand Reserve (900g) or Royal Jumbo (1.2kg), paired with our Woodfired Artisan Crust Bread and Ghee Basmati Rice. For larger celebrations, our Colossal Monster (1.5kg+) is unmatched. For spice, "Classic Medium" delivers the authentic fragrant warmth of Ceylon highland spices without overpowering the crab\'s natural sweetness. For connoisseurs who crave intense island heat, choose "Fiery Island Heat".'
+      answer:
+        'For two guests, we recommend our Grand Reserve (900g) or Royal Jumbo (1.2kg), paired with Woodfired Kade Bread and Ghee Basmati Rice. Our Classic Medium heat highlights fragrant Ceylon spices, while Fiery Island Heat delivers intense island spice.'
     },
     {
-      category: 'Heated Delivery',
-      question: 'How does your 45-minute heated thermal delivery work across Toronto and the GTA?',
-      answer: 'Immediately after high-heat wok searing, your crab and gravies are transferred into custom insulated thermal capsules pre-heated to 68°C. Our private courier envoys deliver across Downtown Toronto, Yorkville, Forest Hill, Rosedale, and the GTA. Your feast arrives piping hot, as if served straight from our open kitchen.'
+      question: 'How does your 45-minute heated thermal delivery work?',
+      answer:
+        'Immediately after high-heat wok searing, your crab and gravies are sealed in insulated thermal capsules pre-heated to 68°C. Our private couriers deliver piping hot across Downtown Toronto, Yorkville, Forest Hill, Rosedale, and the GTA.'
     },
     {
-      category: 'Order Tracking',
+      question: 'Can I book a private dining room or bespoke feast?',
+      answer:
+        'Yes. Our 124 Yorkville Avenue dining room offers curated private table settings for celebratory dinners and corporate hosting, complete with dedicated live crab presentations and sommelier pairings.'
+    },
+    {
+      question: 'Is your seafood 100% Halal certified and sustainably sourced?',
+      answer:
+        'All of our live crabs, wild ocean prawns, and seafood are 100% Halal certified. We never use pork or lard in any preparation, and our wild lagoon catch strictly follows sustainable Sri Lankan fisheries guidelines.'
+    },
+    {
       question: 'Can I track my delivery or table order in real-time?',
-      answer: 'Yes. Upon confirming your order, you receive a dedicated Order Reference ID (e.g. #CC-8429). You can track your catch live as it is selected from our saline tanks, seared in the wok, and dispatched with our courier. You can also look up any order status anytime using the "Track Order" link in our header or footer.'
+      answer:
+        'Yes. Upon confirming your order, you receive a dedicated Order Reference ID (e.g. #CC-8429) to track your catch from live tank selection and wok searing right to your doorstep.'
     },
     {
-      category: 'Dietary & Halal',
-      question: 'Is your seafood Halal certified and prepared sustainably?',
-      answer: 'All of our live crabs, wild ocean prawns, and seafood are 100% Halal certified. We never use pork or lard in any preparation, and our wild lagoon catch strictly adheres to sustainable fisheries guidelines in Sri Lanka, protecting mangrove nursery ecosystems and juvenile populations.'
-    },
-    {
-      category: 'Reservations & Corkage',
-      question: 'Do I need to reserve our live mud crab before visiting the restaurant?',
-      answer: 'While walk-ins are welcomed at our Yorkville dining room and bar, wild mud crabs over 1.2kg (Royal Jumbo and Colossal) are limited each evening due to daily flight allotments. We strongly encourage pre-reserving your crab weight when booking your table online to guarantee your catch.'
+      question: 'Do I need to reserve our live mud crab before dining in?',
+      answer:
+        'Walk-ins are always welcome, however wild mud crabs over 1.2kg (Royal Jumbo and Colossal) are limited each evening based on daily air shipments. Pre-reserving your crab weight online guarantees your catch.'
     }
   ];
 
@@ -51,96 +56,78 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="py-24 relative bg-[#f4efe6] text-[#111827] border-t border-stone-200/70 overflow-hidden">
-      <SectionHeritageBackdrop section="faq" variant="light" opacityClass="opacity-[0.30]" />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section
+      id="faq"
+      className="py-20 sm:py-28 lg:py-32 relative bg-[#f4efe6] text-[#0f2942] border-t border-stone-200/70 overflow-hidden"
+    >
+      <SectionHeritageBackdrop section="faq" variant="light" opacityClass="opacity-[0.06]" />
 
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-3 mb-3">
-            <span className="w-8 h-[1.5px] bg-[#dc2626]" />
-            <span className="text-[11px] uppercase tracking-[0.35em] text-[#dc2626] font-bold">
-              Guest Inquiries & Curations
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-20 items-center">
+          {/* Left Column: Tall Rounded Editorial Dining Image */}
+          <div className="lg:col-span-5 min-w-0">
+            <div className="relative w-full aspect-[4/5] sm:aspect-[4/4.6] lg:h-[600px] lg:aspect-auto rounded-2xl overflow-hidden shadow-[0_18px_45px_rgba(15,41,66,0.10)] bg-stone-200">
+              <Image
+                src="/images/ocean-platter.jpg"
+                alt="Candlelit dining experience and tiered wild Ceylon seafood platter at Crab Ceylon Yorkville"
+                fill
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="object-cover object-center"
+              />
+            </div>
+          </div>
+
+          {/* Right Column: Minimalist FAQ Typography & Divider Accordion */}
+          <div className="lg:col-span-7 min-w-0 flex flex-col text-left">
+            <span className="font-manrope text-[11px] font-semibold uppercase tracking-[0.22em] text-stone-500 mb-3 block">
+              FAQS
             </span>
-            <span className="w-8 h-[1.5px] bg-[#dc2626]" />
-          </div>
 
-          <h2 className="font-didone text-3xl sm:text-5xl font-black text-[#111827] tracking-tight mb-4">
-            Frequently Asked Questions
-          </h2>
+            <h2 className="font-manrope text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#0f2942] tracking-tight leading-[1.12] mb-7 sm:mb-9">
+              Frequently Asked
+              <br />
+              Questions
+            </h2>
 
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed max-w-lg mx-auto font-light">
-            Everything you need to know about our wild Ceylon lagoon crabs, Yorkville reservations, and heated delivery throughout Toronto.
-          </p>
-        </div>
+            <div className="w-full">
+              {faqs.map((faq, index) => {
+                const isOpen = openIndex === index;
 
-        {/* Accordion List */}
-        <div className="space-y-3.5">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-
-            return (
-              <div
-                key={index}
-                className={`rounded-xl border transition-all duration-300 overflow-hidden ${isOpen
-                    ? 'bg-white border-[#dc2626] shadow-md'
-                    : 'bg-white border-stone-200 hover:border-red-300 shadow-xs'
-                  }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFAQ(index)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
-                  aria-expanded={isOpen}
-                >
-                  <div>
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#dc2626] font-bold block mb-1">
-                      {faq.category}
-                    </span>
-                    <h3 className="font-serif text-base sm:text-lg text-[#111827] font-semibold leading-snug">
-                      {faq.question}
-                    </h3>
-                  </div>
-
+                return (
                   <div
-                    className={`w-8 h-8 rounded-full border border-stone-200 flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${isOpen
-                        ? 'rotate-180 bg-[#dc2626] border-[#dc2626] text-white'
-                        : 'bg-stone-50 text-stone-500'
-                      }`}
+                    key={index}
+                    className="border-b border-stone-300/80 transition-colors"
                   >
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
-                </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleFAQ(index)}
+                      className="w-full py-4 sm:py-[18px] text-left flex items-center justify-between gap-6 cursor-pointer focus:outline-none group"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="font-manrope text-[15px] sm:text-base font-semibold text-[#0f2942] group-hover:text-[#dc2626] transition-colors leading-snug">
+                        {faq.question}
+                      </span>
 
-                {isOpen && (
-                  <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-xs sm:text-sm text-stone-600 font-light leading-relaxed border-t border-stone-100 pt-4 animate-in fade-in duration-200 text-left">
-                    <p>{faq.answer}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                      <span className="text-[#0f2942]/80 group-hover:text-[#dc2626] transition-colors flex-shrink-0">
+                        {isOpen ? (
+                          <Minus className="w-4 h-4 stroke-[1.75]" />
+                        ) : (
+                          <Plus className="w-4 h-4 stroke-[1.75]" />
+                        )}
+                      </span>
+                    </button>
 
-        {/* Bottom Concierge Assistance Callout */}
-        <div className="mt-12 p-6 rounded-2xl bg-white border border-red-500/25 shadow-sm text-center flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div className="text-left">
-            <h4 className="font-serif text-base font-bold text-[#111827]">
-              Have a special culinary or dietary request?
-            </h4>
-            <p className="text-xs text-stone-500 font-light mt-0.5">
-              Our Yorkville sommelier and kitchen directors are at your service.
-            </p>
+                    {isOpen && (
+                      <div className="pb-5 pr-8 text-[13.5px] sm:text-sm text-stone-600 font-manrope font-normal leading-relaxed animate-in fade-in duration-200">
+                        <p>{faq.answer}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-
-          <a
-            href="tel:+14169242722"
-            className="px-6 py-3 bg-[#dc2626] hover:bg-[#b91c1c] text-white font-semibold text-xs uppercase tracking-[0.2em] transition-all rounded-lg whitespace-nowrap shadow-xs hover:shadow-md"
-          >
-            Call Concierge: (416) 924-CRAB
-          </a>
         </div>
-
       </div>
     </section>
   );
